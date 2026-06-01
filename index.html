@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Backend Assignment UI</title>
+</head>
+
+<body>
+
+<h1>Backend Assignment</h1>
+
+<hr>
+
+<h2>Register</h2>
+
+<input id="reg_username" placeholder="Username">
+<input id="reg_password" placeholder="Password">
+<input id="reg_role" placeholder="Role">
+
+<button onclick="registerUser()">
+Register
+</button>
+
+<hr>
+
+<h2>Login</h2>
+
+<input id="login_username" placeholder="Username">
+<input id="login_password" placeholder="Password">
+
+<button onclick="loginUser()">
+Login
+</button>
+
+<p id="token"></p>
+
+<hr>
+
+<h2>Create Note</h2>
+
+<input id="note_title" placeholder="Title">
+
+<input id="note_content"
+placeholder="Content">
+
+<button onclick="createNote()">
+Create Note
+</button>
+
+<hr>
+
+<h2>All Notes</h2>
+
+<button onclick="getNotes()">
+Load Notes
+</button>
+
+<pre id="notes"></pre>
+
+<script>
+
+let jwtToken = ""
+
+async function registerUser() {
+
+    const response = await fetch(
+        "http://127.0.0.1:8000/register",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify({
+                username:
+                document.getElementById(
+                "reg_username").value,
+
+                password:
+                document.getElementById(
+                "reg_password").value,
+
+                role:
+                document.getElementById(
+                "reg_role").value
+            })
+        }
+    )
+
+    const data = await response.json()
+
+    alert(
+        JSON.stringify(data)
+    )
+}
+
+async function loginUser() {
+
+    const response = await fetch(
+        "http://127.0.0.1:8000/login",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify({
+                username:
+                document.getElementById(
+                "login_username").value,
+
+                password:
+                document.getElementById(
+                "login_password").value
+            })
+        }
+    )
+
+    const data = await response.json()
+
+    jwtToken = data.access_token
+
+    document.getElementById(
+        "token"
+    ).innerText =
+        "Logged In Successfully"
+}
+
+async function createNote() {
+
+    const response = await fetch(
+        "http://127.0.0.1:8000/notes",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify({
+                title:
+                document.getElementById(
+                "note_title").value,
+
+                content:
+                document.getElementById(
+                "note_content").value
+            })
+        }
+    )
+
+    const data = await response.json()
+
+    alert(
+        JSON.stringify(data)
+    )
+}
+
+async function getNotes() {
+
+    const response = await fetch(
+        "http://127.0.0.1:8000/notes"
+    )
+
+    const data =
+        await response.json()
+
+    document.getElementById(
+        "notes"
+    ).innerText =
+        JSON.stringify(
+            data,
+            null,
+            2
+        )
+}
+
+</script>
+
+</body>
+</html>
